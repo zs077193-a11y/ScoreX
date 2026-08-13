@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07111f">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-<title>ScoreX | Cricket Live Scores</title>
+<meta name="description"
+content="ScoreX - Modern cricket scores, matches, scorecards and statistics. Created by Zaid Shaikh.">
+
+<title>ScoreX | Cricket Scores</title>
 
 <style>
 *{
@@ -20,48 +22,47 @@ html{
 
 body{
     font-family:Arial,Helvetica,sans-serif;
-    background:#f1f5f9;
-    color:#0f172a;
-    overflow-x:hidden;
+    background:#07111f;
+    color:#fff;
+    min-height:100vh;
+    padding-bottom:80px;
+}
+
+button,input{
+    font:inherit;
 }
 
 button{
-    font-family:inherit;
+    cursor:pointer;
 }
 
-:root{
-    --green:#16a34a;
-    --dark:#07111f;
-    --dark2:#0d1b2a;
-    --blue:#2563eb;
-    --muted:#64748b;
-    --card:#ffffff;
-    --border:#e2e8f0;
+.app{
+    width:100%;
+    max-width:520px;
+    margin:auto;
+    min-height:100vh;
 }
 
 /* HEADER */
 
 .header{
-    background:linear-gradient(135deg,#07111f,#0d2438);
-    color:white;
     position:sticky;
     top:0;
-    z-index:100;
-    box-shadow:0 3px 15px rgba(0,0,0,.2);
+    z-index:50;
+    padding:16px;
+    background:rgba(7,17,31,.94);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid #1e334d;
 }
 
-.topbar{
-    max-width:700px;
-    margin:auto;
-    height:65px;
+.header-row{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:0 16px;
 }
 
 .logo{
-    font-size:26px;
+    font-size:28px;
     font-weight:900;
     letter-spacing:-1px;
 }
@@ -70,71 +71,262 @@ button{
     color:#22c55e;
 }
 
-.header-icons{
+.creator{
+    font-size:11px;
+    color:#8fa3ba;
+    margin-top:3px;
+}
+
+.header-btn{
+    border:1px solid #29415d;
+    background:#102035;
+    color:#fff;
+    padding:9px 12px;
+    border-radius:12px;
+}
+
+/* SEARCH */
+
+.search-box{
+    padding:14px 16px 4px;
+}
+
+.search-box input{
+    width:100%;
+    border:1px solid #29415d;
+    outline:none;
+    background:#102035;
+    color:white;
+    padding:13px 15px;
+    border-radius:13px;
+}
+
+.search-box input:focus{
+    border-color:#22c55e;
+}
+
+/* CONTENT */
+
+.content{
+    padding:16px;
+}
+
+.section-title{
+    margin:20px 0 12px;
+    font-size:20px;
+}
+
+/* TABS */
+
+.tabs{
     display:flex;
     gap:8px;
+    overflow:auto;
+    padding-bottom:4px;
 }
 
-.icon-btn{
-    width:38px;
-    height:38px;
-    border:0;
-    border-radius:50%;
-    background:#13263a;
-    color:white;
-    font-size:18px;
-    cursor:pointer;
+.tab{
+    white-space:nowrap;
+    border:1px solid #29415d;
+    background:#102035;
+    color:#a9bad0;
+    padding:10px 15px;
+    border-radius:20px;
 }
 
-/* NAV */
+.tab.active{
+    background:#16a34a;
+    border-color:#16a34a;
+    color:#fff;
+}
 
-.main-nav{
-    max-width:700px;
-    margin:auto;
+/* MATCH CARD */
+
+.match{
+    background:#0e1d30;
+    border:1px solid #20364f;
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:13px;
+    transition:.25s;
+}
+
+.match:hover{
+    transform:translateY(-2px);
+    border-color:#22c55e;
+}
+
+.match-top{
     display:flex;
-    overflow-x:auto;
-    scrollbar-width:none;
+    justify-content:space-between;
+    gap:10px;
+    color:#91a5bc;
+    font-size:12px;
+    margin-bottom:14px;
 }
 
-.main-nav::-webkit-scrollbar{
-    display:none;
-}
-
-.nav-item{
-    flex:1;
-    min-width:95px;
-    border:0;
-    background:transparent;
-    color:#94a3b8;
-    padding:13px 10px;
-    cursor:pointer;
+.live{
+    color:#22c55e;
     font-weight:bold;
+}
+
+.live-dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#22c55e;
+    margin-right:5px;
+    animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)}
+    70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}
+    100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+}
+
+.team{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:9px 0;
+}
+
+.team-name{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:bold;
+}
+
+.flag{
+    width:32px;
+    height:32px;
+    display:grid;
+    place-items:center;
+    background:#162b43;
+    border-radius:50%;
+    font-size:18px;
+}
+
+.score{
+    text-align:right;
+}
+
+.score strong{
+    font-size:19px;
+}
+
+.score small{
+    display:block;
+    color:#8196ad;
+    margin-top:2px;
+}
+
+.result{
+    margin-top:10px;
+    color:#22c55e;
     font-size:13px;
+}
+
+.match-actions{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+}
+
+.small-btn{
+    flex:1;
+    border:1px solid #29415d;
+    background:#102035;
+    color:#fff;
+    padding:9px;
+    border-radius:10px;
+}
+
+.small-btn:hover{
+    border-color:#22c55e;
+}
+
+/* BANNER */
+
+.banner{
+    background:linear-gradient(135deg,#14532d,#166534,#0f172a);
+    border:1px solid #22c55e;
+    padding:20px;
+    border-radius:20px;
+    margin:20px 0;
+    overflow:hidden;
     position:relative;
 }
 
-.nav-item.active{
-    color:white;
-}
-
-.nav-item.active::after{
-    content:"";
+.banner:after{
+    content:"🏏";
     position:absolute;
-    height:3px;
-    background:#22c55e;
-    left:20%;
-    right:20%;
-    bottom:0;
-    border-radius:5px;
+    right:15px;
+    bottom:-8px;
+    font-size:75px;
+    opacity:.12;
 }
 
-/* APP */
-
-.app{
-    max-width:700px;
-    margin:auto;
-    padding-bottom:80px;
+.banner h2{
+    margin-bottom:7px;
 }
+
+.banner p{
+    color:#c9d8d0;
+    line-height:1.5;
+    font-size:14px;
+}
+
+/* PREMIUM */
+
+.premium{
+    background:linear-gradient(135deg,#312e81,#581c87,#111827);
+    border:1px solid #8b5cf6;
+    border-radius:20px;
+    padding:20px;
+    margin-top:18px;
+}
+
+.premium h2{
+    margin-bottom:8px;
+}
+
+.premium p{
+    color:#d8d3ed;
+    line-height:1.5;
+    font-size:14px;
+}
+
+.premium-list{
+    margin:15px 0;
+    display:grid;
+    gap:9px;
+}
+
+.premium-item{
+    background:rgba(0,0,0,.2);
+    padding:10px;
+    border-radius:10px;
+}
+
+.premium-btn{
+    width:100%;
+    border:0;
+    background:#a855f7;
+    color:white;
+    padding:13px;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+.premium-btn:hover{
+    background:#9333ea;
+}
+
+/* PAGES */
 
 .page{
     display:none;
@@ -142,341 +334,160 @@ button{
 
 .page.active{
     display:block;
-    animation:fadeIn .3s ease;
+    animation:pageIn .3s ease;
 }
 
-@keyframes fadeIn{
+@keyframes pageIn{
     from{
         opacity:0;
-        transform:translateY(8px);
+        transform:translateY(10px);
     }
     to{
         opacity:1;
-        transform:translateY(0);
+        transform:none;
     }
-}
-
-/* SECTION */
-
-.section{
-    padding:18px 14px;
-}
-
-.section-title{
-    font-size:19px;
-    margin-bottom:13px;
-}
-
-.section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:12px;
-}
-
-.see-all{
-    border:0;
-    background:none;
-    color:var(--blue);
-    font-weight:bold;
-    cursor:pointer;
-}
-
-/* TABS */
-
-.filter-tabs{
-    display:flex;
-    gap:8px;
-    overflow-x:auto;
-    padding-bottom:5px;
-    scrollbar-width:none;
-}
-
-.filter-tabs::-webkit-scrollbar{
-    display:none;
-}
-
-.filter{
-    border:1px solid var(--border);
-    background:white;
-    padding:9px 15px;
-    border-radius:20px;
-    white-space:nowrap;
-    cursor:pointer;
-    font-size:13px;
-}
-
-.filter.active{
-    background:#0f172a;
-    color:white;
-}
-
-/* MATCH CARD */
-
-.match-card{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:16px;
-    margin-bottom:13px;
-    overflow:hidden;
-    box-shadow:0 3px 10px rgba(15,23,42,.05);
-}
-
-.match-head{
-    padding:11px 14px;
-    background:#f8fafc;
-    display:flex;
-    justify-content:space-between;
-    font-size:12px;
-    color:var(--muted);
-}
-
-.live{
-    color:#dc2626;
-    font-weight:bold;
-}
-
-.live::before{
-    content:"";
-    display:inline-block;
-    width:7px;
-    height:7px;
-    background:#ef4444;
-    border-radius:50%;
-    margin-right:5px;
-    animation:pulse 1.2s infinite;
-}
-
-@keyframes pulse{
-    50%{
-        opacity:.3;
-        transform:scale(.7);
-    }
-}
-
-.match-body{
-    padding:16px;
-}
-
-.team{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin:10px 0;
-}
-
-.team-left{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.team-logo{
-    width:38px;
-    height:38px;
-    border-radius:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#e2e8f0;
-    font-size:20px;
-}
-
-.team-name{
-    font-weight:bold;
-}
-
-.score{
-    font-size:18px;
-    font-weight:900;
-}
-
-.overs{
-    font-size:11px;
-    color:var(--muted);
-    font-weight:normal;
-}
-
-.match-result{
-    margin-top:13px;
-    padding-top:11px;
-    border-top:1px solid var(--border);
-    color:var(--green);
-    font-size:13px;
-    font-weight:bold;
-}
-
-/* FEATURED */
-
-.featured{
-    margin:15px 14px;
-    padding:20px;
-    border-radius:20px;
-    color:white;
-    background:linear-gradient(135deg,#075985,#0f172a);
-    position:relative;
-    overflow:hidden;
-}
-
-.featured::after{
-    content:"🏏";
-    position:absolute;
-    right:-8px;
-    bottom:-20px;
-    font-size:100px;
-    opacity:.08;
-}
-
-.featured small{
-    color:#93c5fd;
-}
-
-.featured h2{
-    margin:7px 0;
-}
-
-.featured-score{
-    font-size:28px;
-    font-weight:900;
-    margin:10px 0;
-}
-
-/* NEWS */
-
-.news-card{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:14px;
-    margin-bottom:10px;
-}
-
-.news-tag{
-    font-size:10px;
-    color:#2563eb;
-    font-weight:bold;
-    text-transform:uppercase;
-}
-
-.news-title{
-    margin-top:6px;
-    font-weight:bold;
-    line-height:1.4;
-}
-
-.news-time{
-    color:#94a3b8;
-    font-size:11px;
-    margin-top:7px;
 }
 
 /* SCORECARD */
 
-.score-header{
-    background:linear-gradient(135deg,#07111f,#12304b);
-    color:white;
-    padding:25px 16px;
-}
-
 .back{
     border:0;
-    background:#ffffff18;
-    color:white;
-    padding:8px 13px;
+    background:#102035;
+    color:#fff;
+    padding:10px 14px;
     border-radius:10px;
-    cursor:pointer;
-    margin-bottom:18px;
+    margin-bottom:15px;
 }
 
-.score-teams{
-    display:grid;
-    grid-template-columns:1fr auto 1fr;
-    align-items:center;
-    text-align:center;
-    gap:8px;
+.scorecard{
+    background:#0e1d30;
+    border:1px solid #20364f;
+    border-radius:18px;
+    overflow:hidden;
 }
 
-.big-team{
-    font-weight:bold;
+.scorecard-head{
+    padding:18px;
+    background:#13263d;
 }
 
-.big-team-icon{
-    width:55px;
-    height:55px;
-    border-radius:50%;
-    background:#ffffff18;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:28px;
-    margin:auto auto 8px;
+.scorecard-head h2{
+    margin-bottom:5px;
 }
 
-.vs{
-    color:#94a3b8;
-    font-size:12px;
-}
-
-.big-score{
-    font-size:22px;
-    font-weight:900;
-    margin-top:5px;
-}
-
-.score-status{
-    text-align:center;
-    color:#4ade80;
-    margin-top:18px;
+.scorecard-head p{
+    color:#8fa3ba;
     font-size:13px;
-    font-weight:bold;
 }
 
-/* TABLE */
-
-.score-section{
-    padding:15px 14px;
+.innings{
+    padding:16px;
 }
 
-.score-section h3{
-    margin-bottom:10px;
+.innings-title{
+    display:flex;
+    justify-content:space-between;
+    padding-bottom:12px;
+    border-bottom:1px solid #29415d;
 }
 
-.table-wrap{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:14px;
-    overflow:auto;
-}
-
-table{
+.table{
     width:100%;
     border-collapse:collapse;
-    min-width:480px;
+    margin-top:10px;
+    font-size:13px;
 }
 
-th,td{
-    padding:11px 10px;
-    border-bottom:1px solid var(--border);
-    font-size:12px;
-    text-align:right;
-}
-
-th:first-child,
-td:first-child{
+.table th,
+.table td{
+    padding:10px 5px;
+    border-bottom:1px solid #1d3249;
     text-align:left;
 }
 
-th{
-    background:#f8fafc;
-    color:var(--muted);
+.table th{
+    color:#8fa3ba;
 }
 
-.batter{
+.table td:not(:first-child),
+.table th:not(:first-child){
+    text-align:right;
+}
+
+.total{
+    padding:15px 16px;
+    display:flex;
+    justify-content:space-between;
+    background:#13263d;
     font-weight:bold;
 }
 
-.notout{
-    color:#16a34a;
+/* STATS */
+
+.stat-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.stat-card{
+    background:#0e1d30;
+    border:1px solid #20364f;
+    padding:18px;
+    border-radius:16px;
+}
+
+.stat-card strong{
+    display:block;
+    font-size:25px;
+    color:#22c55e;
+    margin-bottom:5px;
+}
+
+.stat-card span{
+    color:#91a5bc;
+    font-size:12px;
+}
+
+/* PROFILE */
+
+.profile{
+    text-align:center;
+    background:#0e1d30;
+    border:1px solid #20364f;
+    padding:25px;
+    border-radius:20px;
+}
+
+.avatar{
+    width:85px;
+    height:85px;
+    margin:auto;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:linear-gradient(135deg,#16a34a,#2563eb);
+    font-size:38px;
+}
+
+.profile h2{
+    margin-top:12px;
+}
+
+.profile p{
+    color:#8fa3ba;
+    margin-top:6px;
+}
+
+.identity{
+    margin-top:20px;
+    padding:15px;
+    border-radius:14px;
+    background:#13263d;
+}
+
+.identity strong{
+    color:#22c55e;
 }
 
 /* BOTTOM NAV */
@@ -486,228 +497,108 @@ th{
     bottom:0;
     left:50%;
     transform:translateX(-50%);
-    width:min(700px,100%);
-    height:65px;
-    background:white;
-    border-top:1px solid var(--border);
+    width:min(520px,100%);
+    height:70px;
     display:flex;
-    z-index:99;
-    box-shadow:0 -4px 15px rgba(0,0,0,.07);
+    justify-content:space-around;
+    align-items:center;
+    background:rgba(8,20,35,.97);
+    backdrop-filter:blur(15px);
+    border-top:1px solid #20364f;
+    z-index:100;
 }
 
-.bottom-btn{
-    flex:1;
+.nav-btn{
     border:0;
     background:none;
-    color:#64748b;
-    cursor:pointer;
+    color:#8196ad;
     font-size:11px;
+    padding:7px 13px;
 }
 
-.bottom-btn span{
+.nav-btn span{
     display:block;
-    font-size:21px;
+    font-size:22px;
     margin-bottom:3px;
 }
 
-.bottom-btn.active{
-    color:#16a34a;
-    font-weight:bold;
+.nav-btn.active{
+    color:#22c55e;
 }
 
-/* SEARCH */
+/* TOAST */
 
-.search-box{
-    padding:14px;
-    background:#f8fafc;
-}
-
-.search-input{
-    width:100%;
-    border:1px solid var(--border);
-    padding:13px 15px;
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:85px;
+    transform:translate(-50%,20px);
+    background:#16a34a;
+    color:#fff;
+    padding:12px 18px;
     border-radius:12px;
-    outline:none;
-    font-size:14px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:200;
+    white-space:nowrap;
 }
 
-/* TEAM */
-
-.team-page-card{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:18px;
-    margin-bottom:12px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-}
-
-.team-big-icon{
-    width:55px;
-    height:55px;
-    border-radius:50%;
-    background:#e2e8f0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:27px;
-}
-
-/* EMPTY */
-
-.empty{
-    text-align:center;
-    padding:50px 20px;
-    color:#64748b;
-}
-
-.empty-icon{
-    font-size:50px;
-    margin-bottom:10px;
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
 }
 
 /* FOOTER */
 
 .footer{
     text-align:center;
-    padding:25px;
-    color:#94a3b8;
+    color:#667b92;
     font-size:11px;
+    padding:25px 10px;
 }
 
 .footer strong{
-    color:#16a34a;
-}
-
-/* DARK MODE */
-
-body.dark{
-    background:#020617;
-    color:#f8fafc;
-}
-
-body.dark .match-card,
-body.dark .news-card,
-body.dark .team-page-card,
-body.dark .table-wrap,
-body.dark .filter,
-body.dark .search-box,
-body.dark .search-input,
-body.dark .bottom-nav{
-    background:#0f172a;
-    color:#f8fafc;
-}
-
-body.dark .match-head,
-body.dark th{
-    background:#111c2d;
-}
-
-body.dark .border,
-body.dark th,
-body.dark td,
-body.dark .match-card,
-body.dark .news-card,
-body.dark .team-page-card{
-    border-color:#243244;
-}
-
-body.dark .filter{
-    border-color:#334155;
-}
-
-body.dark .filter.active{
-    background:#e2e8f0;
-    color:#0f172a;
-}
-
-body.dark .search-input{
-    border-color:#334155;
-}
-
-body.dark .section-title,
-body.dark .news-title,
-body.dark .team-name,
-body.dark h1,
-body.dark h2,
-body.dark h3{
-    color:#f8fafc;
-}
-
-/* DESKTOP */
-
-@media(min-width:701px){
-    .app{
-        border-left:1px solid #e2e8f0;
-        border-right:1px solid #e2e8f0;
-        min-height:calc(100vh - 65px);
-        background:#f8fafc;
-    }
+    color:#22c55e;
 }
 </style>
 </head>
 
 <body>
 
+<div class="app">
+
 <!-- HEADER -->
+
 <header class="header">
 
-<div class="topbar">
+<div class="header-row">
 
-<div class="logo">
-Score<span>X</span> 🏏
+<div>
+<div class="logo">🏏 Score<span>X</span></div>
+<div class="creator">
+Created by Zaid Shaikh
+</div>
 </div>
 
-<div class="header-icons">
-<button class="icon-btn" onclick="toggleDark()">🌙</button>
-<button class="icon-btn" onclick="showSearch()">🔍</button>
+<button class="header-btn"
+onclick="showPage('premium')">
+⭐ Premium
+</button>
+
 </div>
-
-</div>
-
-<nav class="main-nav">
-
-<button class="nav-item active"
-onclick="showPage('home',this)">
-HOME
-</button>
-
-<button class="nav-item"
-onclick="showPage('matches',this)">
-MATCHES
-</button>
-
-<button class="nav-item"
-onclick="showPage('news',this)">
-NEWS
-</button>
-
-<button class="nav-item"
-onclick="showPage('teams',this)">
-TEAMS
-</button>
-
-</nav>
 
 </header>
 
 
-<div class="app">
-
 <!-- SEARCH -->
 
-<div id="searchBox"
-class="search-box"
-style="display:none">
-
+<div class="search-box">
 <input
 id="searchInput"
-class="search-input"
-placeholder="Search teams, matches..."
-oninput="searchEverything()">
-
+type="search"
+placeholder="🔍 Search team or match..."
+oninput="searchMatches()">
 </div>
 
 
@@ -715,354 +606,518 @@ oninput="searchEverything()">
 
 <section id="home" class="page active">
 
-<div class="featured">
+<div class="content">
 
-<small>🔴 LIVE NOW</small>
+<div class="tabs">
 
-<h2>India vs Australia</h2>
+<button class="tab active"
+onclick="filterMatches('all',this)">
+All
+</button>
 
-<div class="featured-score">
-IND 186/5
+<button class="tab"
+onclick="filterMatches('live',this)">
+🔴 Live
+</button>
+
+<button class="tab"
+onclick="filterMatches('upcoming',this)">
+Upcoming
+</button>
+
+<button class="tab"
+onclick="filterMatches('result',this)">
+Results
+</button>
+
 </div>
 
-<p>18.4 Overs • India batting</p>
 
-<p style="margin-top:10px;color:#93c5fd">
-India need 42 runs from 8 balls
+<div class="banner">
+
+<h2>🏏 Cricket is Live!</h2>
+
+<p>
+Follow matches, check scorecards and explore
+your favourite cricket teams on ScoreX.
 </p>
 
 </div>
 
 
-<div class="section">
-
-<div class="section-head">
-<h2 class="section-title">🔥 Live Matches</h2>
-
-<button class="see-all"
-onclick="showPage('matches')">
-See All
-</button>
-</div>
-
-
-<div id="homeMatches"></div>
-
-</div>
-
-
-<div class="section">
-
-<div class="section-head">
-
 <h2 class="section-title">
-📰 Latest Cricket News
+🔥 Featured Matches
 </h2>
 
-<button class="see-all"
-onclick="showPage('news')">
-More
-</button>
+<div id="matchList">
 
+<!-- MATCH 1 -->
+
+<div class="match"
+data-type="live"
+data-search="india australia">
+
+<div class="match-top">
+<span>International • 2nd ODI</span>
+<span class="live">
+<span class="live-dot"></span>LIVE
+</span>
 </div>
 
-<div id="homeNews"></div>
+<div class="team">
 
+<div class="team-name">
+<div class="flag">🇮🇳</div>
+India
 </div>
 
-
-<div class="footer">
-
-🏏 <strong>ScoreX</strong><br>
-Your Cricket Score Companion<br><br>
-Demo version • 2026
-
-</div>
-
-</section>
-
-
-<!-- MATCHES -->
-
-<section id="matches" class="page">
-
-<div class="section">
-
-<h1 style="margin-bottom:15px">
-🏏 Matches
-</h1>
-
-<div class="filter-tabs">
-
-<button class="filter active"
-onclick="filterMatches('all',this)">
-All
-</button>
-
-<button class="filter"
-onclick="filterMatches('live',this)">
-🔴 Live
-</button>
-
-<button class="filter"
-onclick="filterMatches('upcoming',this)">
-Upcoming
-</button>
-
-<button class="filter"
-onclick="filterMatches('completed',this)">
-Completed
-</button>
-
+<div class="score">
+<strong>247/6</strong>
+<small>42.3 overs</small>
 </div>
 
 </div>
 
-<div class="section" id="matchesList"></div>
+<div class="team">
+
+<div class="team-name">
+<div class="flag">🇦🇺</div>
+Australia
+</div>
+
+<div class="score">
+<strong>Yet to bat</strong>
+</div>
+
+</div>
+
+<div class="result">
+India are batting
+</div>
+
+<div class="match-actions">
+
+<button class="small-btn"
+onclick="openScorecard('India','Australia')">
+Scorecard
+</button>
+
+<button class="small-btn"
+onclick="favorite(this)">
+♡ Favorite
+</button>
+
+</div>
+
+</div>
+
+
+<!-- MATCH 2 -->
+
+<div class="match"
+data-type="upcoming"
+data-search="england pakistan">
+
+<div class="match-top">
+<span>T20 International</span>
+<span>Upcoming</span>
+</div>
+
+<div class="team">
+
+<div class="team-name">
+<div class="flag">🇬🇧</div>
+England
+</div>
+
+<div class="score">
+<strong>--</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-name">
+<div class="flag">🇵🇰</div>
+Pakistan
+</div>
+
+<div class="score">
+<strong>--</strong>
+</div>
+
+</div>
+
+<div class="result">
+Starts Today • 7:30 PM
+</div>
+
+<div class="match-actions">
+
+<button class="small-btn"
+onclick="showToast('Match reminder added 🔔')">
+🔔 Remind
+</button>
+
+<button class="small-btn"
+onclick="favorite(this)">
+♡ Favorite
+</button>
+
+</div>
+
+</div>
+
+
+<!-- MATCH 3 -->
+
+<div class="match"
+data-type="result"
+data-search="south africa new zealand">
+
+<div class="match-top">
+<span>Test Match • 1st Test</span>
+<span>Result</span>
+</div>
+
+<div class="team">
+
+<div class="team-name">
+<div class="flag">🇿🇦</div>
+South Africa
+</div>
+
+<div class="score">
+<strong>341 & 210</strong>
+</div>
+
+</div>
+
+<div class="team">
+
+<div class="team-name">
+<div class="flag">🇳🇿</div>
+New Zealand
+</div>
+
+<div class="score">
+<strong>255 & 190</strong>
+</div>
+
+</div>
+
+<div class="result">
+South Africa won by 106 runs
+</div>
+
+<div class="match-actions">
+
+<button class="small-btn"
+onclick="openScorecard('South Africa','New Zealand')">
+Scorecard
+</button>
+
+<button class="small-btn"
+onclick="favorite(this)">
+♡ Favorite
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<h2 class="section-title">
+📊 Cricket Stats
+</h2>
+
+<div class="stat-grid">
+
+<div class="stat-card">
+<strong>247</strong>
+<span>Highest Score</span>
+</div>
+
+<div class="stat-card">
+<strong>42.3</strong>
+<span>Current Overs</span>
+</div>
+
+<div class="stat-card">
+<strong>156</strong>
+<span>Top Player Score</span>
+</div>
+
+<div class="stat-card">
+<strong>8</strong>
+<span>Wickets Today</span>
+</div>
+
+</div>
+
+
+<div class="premium">
+
+<h2>⭐ ScoreX Premium</h2>
+
+<p>
+Unlock advanced cricket features and get a
+cleaner ScoreX experience.
+</p>
+
+<div class="premium-list">
+
+<div class="premium-item">📈 Advanced player statistics</div>
+<div class="premium-item">🏆 Tournament analytics</div>
+<div class="premium-item">🚫 Ad-free interface</div>
+<div class="premium-item">⚡ Faster score updates</div>
+
+</div>
+
+<button class="premium-btn"
+onclick="showPage('premium')">
+Explore Premium
+</button>
+
+</div>
+
+</div>
 
 </section>
 
 
 <!-- SCORECARD -->
 
-<section id="scorecard" class="page">
+<section id="scorecardPage" class="page">
 
-<div class="score-header">
+<div class="content">
 
 <button class="back"
-onclick="showPage('matches')">
+onclick="showPage('home')">
 ← Back
 </button>
 
-<div class="score-teams">
-
-<div class="big-team">
-
-<div class="big-team-icon">
-🇮🇳
-</div>
-
-IND
-
-<div class="big-score">
-186/5
-</div>
+<div id="scorecardContent"></div>
 
 </div>
 
-<div class="vs">
-VS
-</div>
-
-<div class="big-team">
-
-<div class="big-team-icon">
-🇦🇺
-</div>
-
-AUS
-
-<div class="big-score">
-Yet to bat
-</div>
-
-</div>
-
-</div>
-
-<div class="score-status">
-🔴 LIVE • India need 42 runs
-</div>
-
-</div>
+</section>
 
 
-<div class="score-section">
+<!-- PREMIUM PAGE -->
 
-<h3>🏏 India Innings</h3>
+<section id="premium" class="page">
 
-<div class="table-wrap">
+<div class="content">
 
-<table>
+<button class="back"
+onclick="showPage('home')">
+← Back
+</button>
 
-<thead>
-<tr>
-<th>Batter</th>
-<th>R</th>
-<th>B</th>
-<th>4s</th>
-<th>6s</th>
-<th>SR</th>
-</tr>
-</thead>
+<div class="premium">
 
-<tbody>
+<h1>⭐ ScoreX Premium</h1>
 
-<tr>
-<td class="batter notout">Virat Kohli *</td>
-<td>72</td>
-<td>48</td>
-<td>6</td>
-<td>2</td>
-<td>150.0</td>
-</tr>
-
-<tr>
-<td class="batter notout">Suryakumar Yadav *</td>
-<td>31</td>
-<td>17</td>
-<td>3</td>
-<td>1</td>
-<td>182.3</td>
-</tr>
-
-<tr>
-<td>Rohit Sharma</td>
-<td>42</td>
-<td>31</td>
-<td>5</td>
-<td>1</td>
-<td>135.4</td>
-</tr>
-
-<tr>
-<td>Shubman Gill</td>
-<td>19</td>
-<td>15</td>
-<td>2</td>
-<td>0</td>
-<td>126.6</td>
-</tr>
-
-<tr>
-<td>Hardik Pandya</td>
-<td>12</td>
-<td>8</td>
-<td>1</td>
-<td>1</td>
-<td>150.0</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-</div>
-
-
-<div class="score-section">
-
-<h3>🎯 Australia Bowling</h3>
-
-<div class="table-wrap">
-
-<table>
-
-<thead>
-<tr>
-<th>Bowler</th>
-<th>O</th>
-<th>M</th>
-<th>R</th>
-<th>W</th>
-<th>Econ</th>
-</tr>
-</thead>
-
-<tbody>
-
-<tr>
-<td>Pat Cummins</td>
-<td>4</td>
-<td>0</td>
-<td>34</td>
-<td>1</td>
-<td>8.50</td>
-</tr>
-
-<tr>
-<td>Mitchell Starc</td>
-<td>4</td>
-<td>0</td>
-<td>41</td>
-<td>2</td>
-<td>10.25</td>
-</tr>
-
-<tr>
-<td>Josh Hazlewood</td>
-<td>3.4</td>
-<td>0</td>
-<td>38</td>
-<td>1</td>
-<td>10.36</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-</div>
-
-
-<div class="score-section">
-
-<h3>📊 Match Information</h3>
-
-<div class="news-card">
-
-<p><b>Venue:</b> Wankhede Stadium</p>
-<p style="margin-top:8px">
-<b>Format:</b> T20 International
+<p style="margin-top:10px">
+Premium features for serious cricket fans.
 </p>
+
+<div class="premium-list">
+
+<div class="premium-item">
+📊 Detailed player analytics
+</div>
+
+<div class="premium-item">
+📈 Advanced batting & bowling stats
+</div>
+
+<div class="premium-item">
+🏆 Tournament statistics
+</div>
+
+<div class="premium-item">
+🔔 Match alerts
+</div>
+
+<div class="premium-item">
+🚫 Ad-free experience
+</div>
+
+<div class="premium-item">
+⚡ Priority score updates
+</div>
+
+</div>
+
+<button class="premium-btn"
+onclick="premiumDemo()">
+⭐ Activate Premium Demo
+</button>
+
+<p style="margin-top:15px;font-size:11px">
+Demo mode. Real subscriptions require a secure
+payment system and backend.
+</p>
+
+</div>
+
+<div class="footer">
+
+ScoreX Premium<br>
+Created by <strong>Zaid Shaikh</strong>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STATS PAGE -->
+
+<section id="stats" class="page">
+
+<div class="content">
+
+<h1>📊 Statistics</h1>
+
+<p style="color:#8fa3ba;margin-top:6px">
+Cricket statistics dashboard
+</p>
+
+<h2 class="section-title">
+🏏 Today's Numbers
+</h2>
+
+<div class="stat-grid">
+
+<div class="stat-card">
+<strong>247</strong>
+<span>Highest Team Score</span>
+</div>
+
+<div class="stat-card">
+<strong>156</strong>
+<span>Highest Individual</span>
+</div>
+
+<div class="stat-card">
+<strong>4</strong>
+<span>Matches</span>
+</div>
+
+<div class="stat-card">
+<strong>32</strong>
+<span>Wickets</span>
+</div>
+
+</div>
+
+<h2 class="section-title">
+⭐ Top Players
+</h2>
+
+<div class="match">
+
+<div class="team">
+<div class="team-name">
+🏏 Rohit Sharma
+</div>
+<strong>156</strong>
+</div>
+
+<div class="team">
+<div class="team-name">
+🎯 Jasprit Bumrah
+</div>
+<strong>4/38</strong>
+</div>
+
+<div class="team">
+<div class="team-name">
+🏏 Babar Azam
+</div>
+<strong>112</strong>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profile" class="page">
+
+<div class="content">
+
+<h1>👤 Profile</h1>
+
+<p style="color:#8fa3ba;margin:6px 0 15px">
+Your ScoreX profile
+</p>
+
+<div class="profile">
+
+<div class="avatar">
+👨‍💻
+</div>
+
+<h2>Zaid Shaikh</h2>
+
+<p>Creator • ScoreX</p>
+
+<div class="identity">
+
+<strong>🚀 ScoreX Creator</strong>
+
 <p style="margin-top:8px">
-<b>Status:</b> India batting
+ScoreX is a cricket-score project created
+by Zaid Shaikh.
 </p>
 
 </div>
 
 </div>
 
-</section>
+<div class="premium">
 
+<h2>⭐ Premium</h2>
 
-<!-- NEWS -->
+<p>
+Your Premium dashboard will appear here after
+connecting a real subscription system.
+</p>
 
-<section id="news" class="page">
+<button class="premium-btn"
+onclick="showPage('premium')">
+View Premium
+</button>
 
-<div class="section">
-
-<h1 style="margin-bottom:18px">
-📰 Cricket News
-</h1>
-
-<div id="newsList"></div>
+</div>
 
 </div>
 
 </section>
 
 
-<!-- TEAMS -->
+<div class="footer">
 
-<section id="teams" class="page">
+🏏 <strong>ScoreX</strong><br>
 
-<div class="section">
+Cricket scores & statistics<br><br>
 
-<h1 style="margin-bottom:18px">
-🏆 Teams
-</h1>
+Created with ❤️ by
+<strong>Zaid Shaikh</strong><br><br>
 
-<div id="teamsList"></div>
-
-</div>
-
-</section>
-
+© 2026 ScoreX
 
 </div>
 
@@ -1071,206 +1126,55 @@ Yet to bat
 
 <nav class="bottom-nav">
 
-<button class="bottom-btn active"
-onclick="bottomNav('home',this)">
+<button class="nav-btn active"
+onclick="navPage('home',this)">
 <span>🏠</span>
 Home
 </button>
 
-<button class="bottom-btn"
-onclick="bottomNav('matches',this)">
-<span>🏏</span>
-Matches
+<button class="nav-btn"
+onclick="navPage('stats',this)">
+<span>📊</span>
+Stats
 </button>
 
-<button class="bottom-btn"
-onclick="bottomNav('news',this)">
-<span>📰</span>
-News
+<button class="nav-btn"
+onclick="navPage('premium',this)">
+<span>⭐</span>
+Premium
 </button>
 
-<button class="bottom-btn"
-onclick="bottomNav('teams',this)">
-<span>🏆</span>
-Teams
+<button class="nav-btn"
+onclick="navPage('profile',this)">
+<span>👤</span>
+Profile
 </button>
 
 </nav>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
 
 
 <script>
 
 /* =========================
-   SCOREX DATA
-========================= */
-
-const matches = [
-
-{
-id:1,
-status:"live",
-series:"T20 International",
-team1:"India",
-flag1:"🇮🇳",
-score1:"186/5",
-overs1:"18.4 overs",
-team2:"Australia",
-flag2:"🇦🇺",
-score2:"Yet to bat",
-overs2:"",
-result:"India need 42 runs from 8 balls"
-},
-
-{
-id:2,
-status:"live",
-series:"ODI Series",
-team1:"England",
-flag1:"🏴",
-score1:"245/4",
-overs1:"42.1 overs",
-team2:"South Africa",
-flag2:"🇿🇦",
-score2:"Yet to bat",
-overs2:"",
-result:"England batting"
-},
-
-{
-id:3,
-status:"upcoming",
-series:"T20 League",
-team1:"Mumbai",
-flag1:"🔵",
-score1:"-",
-overs1:"",
-team2:"Chennai",
-flag2:"🟡",
-score2:"-",
-overs2:"",
-result:"Today • 7:30 PM"
-},
-
-{
-id:4,
-status:"upcoming",
-series:"International T20",
-team1:"Pakistan",
-flag1:"🇵🇰",
-score1:"-",
-overs1:"",
-team2:"New Zealand",
-flag2:"🇳🇿",
-score2:"-",
-overs2:"",
-result:"Tomorrow • 8:00 PM"
-},
-
-{
-id:5,
-status:"completed",
-series:"ODI Series",
-team1:"Sri Lanka",
-flag1:"🇱🇰",
-score1:"278/9",
-overs1:"50 overs",
-team2:"Bangladesh",
-flag2:"🇧🇩",
-score2:"251",
-overs2:"47.2 overs",
-result:"Sri Lanka won by 27 runs"
-},
-
-{
-id:6,
-status:"completed",
-series:"Test Match",
-team1:"India",
-flag1:"🇮🇳",
-score1:"412",
-overs1:"124.3 overs",
-team2:"England",
-flag2:"🏴",
-score2:"356",
-overs2:"118.1 overs",
-result:"India won by 56 runs"
-}
-
-];
-
-
-const news = [
-
-{
-tag:"MATCH",
-title:"India reach 186/5 in thrilling T20 encounter",
-time:"12 minutes ago"
-},
-
-{
-tag:"TEAM",
-title:"ScoreX Team of the Week announced",
-time:"35 minutes ago"
-},
-
-{
-tag:"IPL",
-title:"New season preparations begin across franchises",
-time:"1 hour ago"
-},
-
-{
-tag:"CRICKET",
-title:"Young players shine in domestic cricket",
-time:"2 hours ago"
-},
-
-{
-tag:"INTERNATIONAL",
-title:"Major series schedule announced",
-time:"4 hours ago"
-}
-
-];
-
-
-const teams = [
-
-["🇮🇳","India","Men's Cricket"],
-["🇦🇺","Australia","Men's Cricket"],
-["🏴","England","Men's Cricket"],
-["🇿🇦","South Africa","Men's Cricket"],
-["🇵🇰","Pakistan","Men's Cricket"],
-["🇳🇿","New Zealand","Men's Cricket"],
-["🇱🇰","Sri Lanka","Men's Cricket"],
-["🇧🇩","Bangladesh","Men's Cricket"],
-["🔵","Mumbai","T20 League"],
-["🟡","Chennai","T20 League"]
-];
-
-
-/* =========================
    NAVIGATION
 ========================= */
 
-function showPage(pageId,button){
+function showPage(id){
 
 document.querySelectorAll(".page")
-.forEach(p=>p.classList.remove("active"));
+.forEach(page=>{
+page.classList.remove("active");
+});
 
-const page=document.getElementById(pageId);
+const page=document.getElementById(id);
 
-if(!page)return;
-
+if(page){
 page.classList.add("active");
-
-if(button){
-
-document.querySelectorAll(".nav-item")
-.forEach(b=>b.classList.remove("active"));
-
-button.classList.add("active");
-
 }
 
 window.scrollTo({
@@ -1280,264 +1184,48 @@ behavior:"smooth"
 
 }
 
-function bottomNav(pageId,button){
+function navPage(id,button){
 
-showPage(pageId);
+showPage(id);
 
-document.querySelectorAll(".bottom-btn")
-.forEach(b=>b.classList.remove("active"));
-
-button.classList.add("active");
-
-}
-
-
-/* =========================
-   MATCH CARD
-========================= */
-
-function matchHTML(match){
-
-return `
-
-<div class="match-card"
-onclick="openScorecard(${match.id})">
-
-<div class="match-head">
-
-<span>${match.series}</span>
-
-<span class="${match.status==='live'?'live':''}">
-${match.status==='live'?'LIVE':
-match.status==='upcoming'?'UPCOMING':'COMPLETED'}
-</span>
-
-</div>
-
-<div class="match-body">
-
-<div class="team">
-
-<div class="team-left">
-
-<div class="team-logo">
-${match.flag1}
-</div>
-
-<div class="team-name">
-${match.team1}
-</div>
-
-</div>
-
-<div class="score">
-${match.score1}
-<div class="overs">
-${match.overs1}
-</div>
-</div>
-
-</div>
-
-
-<div class="team">
-
-<div class="team-left">
-
-<div class="team-logo">
-${match.flag2}
-</div>
-
-<div class="team-name">
-${match.team2}
-</div>
-
-</div>
-
-<div class="score">
-${match.score2}
-<div class="overs">
-${match.overs2}
-</div>
-</div>
-
-</div>
-
-
-<div class="match-result">
-${match.result}
-</div>
-
-</div>
-
-</div>
-
-`;
-
-}
-
-
-/* =========================
-   HOME MATCHES
-========================= */
-
-function renderHomeMatches(){
-
-const container=
-document.getElementById("homeMatches");
-
-container.innerHTML=
-matches.slice(0,2)
-.map(matchHTML)
-.join("");
-
-}
-
-
-/* =========================
-   ALL MATCHES
-========================= */
-
-function renderMatches(filter="all"){
-
-const container=
-document.getElementById("matchesList");
-
-let data=matches;
-
-if(filter!=="all"){
-data=matches.filter(m=>m.status===filter);
-}
-
-if(data.length===0){
-
-container.innerHTML=`
-
-<div class="empty">
-
-<div class="empty-icon">🏏</div>
-
-No matches available.
-
-</div>
-
-`;
-
-return;
-
-}
-
-container.innerHTML=
-data.map(matchHTML).join("");
-
-}
-
-
-/* =========================
-   FILTER
-========================= */
-
-function filterMatches(filter,button){
-
-document.querySelectorAll(".filter")
-.forEach(b=>b.classList.remove("active"));
+document.querySelectorAll(".nav-btn")
+.forEach(btn=>{
+btn.classList.remove("active");
+});
 
 button.classList.add("active");
 
-renderMatches(filter);
-
 }
 
 
 /* =========================
-   SCORECARD
+   MATCH FILTER
 ========================= */
 
-function openScorecard(id){
+function filterMatches(type,button){
 
-const match=
-matches.find(m=>m.id===id);
+document.querySelectorAll(".tab")
+.forEach(tab=>{
+tab.classList.remove("active");
+});
 
-if(!match)return;
+button.classList.add("active");
 
-showPage("scorecard");
+document.querySelectorAll(".match")
+.forEach(match=>{
+
+if(type==="all"){
+match.style.display="block";
+}else{
+
+match.style.display=
+match.dataset.type===type
+?"block"
+:"none";
 
 }
 
-
-/* =========================
-   NEWS
-========================= */
-
-function newsHTML(item){
-
-return `
-
-<div class="news-card">
-
-<div class="news-tag">
-${item.tag}
-</div>
-
-<div class="news-title">
-${item.title}
-</div>
-
-<div class="news-time">
-${item.time}
-</div>
-
-</div>
-
-`;
-
-}
-
-
-function renderNews(){
-
-document.getElementById("homeNews").innerHTML=
-news.slice(0,3)
-.map(newsHTML)
-.join("");
-
-document.getElementById("newsList").innerHTML=
-news.map(newsHTML).join("");
-
-}
-
-
-/* =========================
-   TEAMS
-========================= */
-
-function renderTeams(){
-
-const container=
-document.getElementById("teamsList");
-
-container.innerHTML=
-teams.map(team=>`
-
-<div class="team-page-card">
-
-<div class="team-big-icon">
-${team[0]}
-</div>
-
-<div>
-
-<h3>${team[1]}</h3>
-
-<p style="color:#64748b;margin-top:5px">
-${team[2]}
-</p>
-
-</div>
-
-</div>
-
-`).join("");
+});
 
 }
 
@@ -1546,24 +1234,7 @@ ${team[2]}
    SEARCH
 ========================= */
 
-function showSearch(){
-
-const box=
-document.getElementById("searchBox");
-
-box.style.display=
-box.style.display==="none"
-?"block"
-:"none";
-
-if(box.style.display==="block"){
-document.getElementById("searchInput").focus();
-}
-
-}
-
-
-function searchEverything(){
+function searchMatches(){
 
 const query=
 document.getElementById("searchInput")
@@ -1571,37 +1242,189 @@ document.getElementById("searchInput")
 .toLowerCase()
 .trim();
 
-if(!query){
+document.querySelectorAll(".match")
+.forEach(match=>{
 
-renderMatches();
+const text=
+match.dataset.search || "";
 
-return;
+match.style.display=
+text.includes(query)
+?"block"
+:"none";
+
+});
 
 }
 
-const results=
-matches.filter(m=>
-m.team1.toLowerCase().includes(query) ||
-m.team2.toLowerCase().includes(query) ||
-m.series.toLowerCase().includes(query)
-);
 
-const container=
-document.getElementById("matchesList");
+/* =========================
+   FAVORITE
+========================= */
 
-showPage("matches");
+function favorite(button){
 
-container.innerHTML=
-results.length
-?results.map(matchHTML).join("")
-:`
+const isFavorite=
+button.textContent.includes("♥");
 
-<div class="empty">
+if(isFavorite){
 
-<div class="empty-icon">🔎</div>
+button.textContent="♡ Favorite";
 
-No results found for
-<b>${query}</b>
+}else{
+
+button.textContent="♥ Favorite";
+
+showToast("Added to favorites ❤️");
+
+}
+
+}
+
+
+/* =========================
+   SCORECARD
+========================= */
+
+function openScorecard(team1,team2){
+
+showPage("scorecardPage");
+
+const content=
+document.getElementById("scorecardContent");
+
+content.innerHTML=`
+
+<div class="scorecard">
+
+<div class="scorecard-head">
+
+<h2>🏏 ${team1} vs ${team2}</h2>
+
+<p>Scorecard • ScoreX</p>
+
+</div>
+
+<div class="innings">
+
+<div class="innings-title">
+
+<strong>${team1}</strong>
+
+<strong>247/6 (42.3)</strong>
+
+</div>
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Batter</th>
+<th>R</th>
+<th>B</th>
+<th>SR</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>R. Sharma</td>
+<td>86</td>
+<td>72</td>
+<td>119.4</td>
+</tr>
+
+<tr>
+<td>S. Gill</td>
+<td>54</td>
+<td>61</td>
+<td>88.5</td>
+</tr>
+
+<tr>
+<td>V. Kohli</td>
+<td>42</td>
+<td>39</td>
+<td>107.7</td>
+</tr>
+
+<tr>
+<td>H. Pandya</td>
+<td>31</td>
+<td>24</td>
+<td>129.1</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<div class="innings">
+
+<div class="innings-title">
+
+<strong>Bowling</strong>
+
+<strong>${team2}</strong>
+
+</div>
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Bowler</th>
+<th>O</th>
+<th>R</th>
+<th>W</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Starc</td>
+<td>9</td>
+<td>51</td>
+<td>2</td>
+</tr>
+
+<tr>
+<td>Hazlewood</td>
+<td>8</td>
+<td>44</td>
+<td>1</td>
+</tr>
+
+<tr>
+<td>Zampa</td>
+<td>9</td>
+<td>48</td>
+<td>2</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<div class="total">
+
+<span>Current Score</span>
+
+<span>247/6</span>
+
+</div>
 
 </div>
 
@@ -1611,68 +1434,57 @@ No results found for
 
 
 /* =========================
-   DARK MODE
+   PREMIUM DEMO
 ========================= */
 
-function toggleDark(){
-
-document.body.classList.toggle("dark");
-
-const enabled=
-document.body.classList.contains("dark");
+function premiumDemo(){
 
 localStorage.setItem(
-"scoreXDark",
-enabled
-?"1"
-:"0"
+"scoreXPremium",
+"true"
 );
 
-}
+showToast("⭐ Premium Demo Activated!");
 
-if(localStorage.getItem("scoreXDark")==="1"){
-document.body.classList.add("dark");
 }
 
 
 /* =========================
-   DEMO LIVE REFRESH
+   TOAST
 ========================= */
 
-let demoRuns=186;
-let demoBalls=4;
+let toastTimer;
 
-setInterval(()=>{
+function showToast(message){
 
-demoBalls++;
+const toast=
+document.getElementById("toast");
 
-if(demoBalls>=6){
-demoBalls=0;
-}
+toast.textContent=message;
 
-const featured=
-document.querySelector(".featured-score");
+toast.classList.add("show");
 
-if(featured){
+clearTimeout(toastTimer);
 
-demoRuns += Math.floor(Math.random()*2);
-
-featured.textContent=
-"IND "+demoRuns+"/5";
+toastTimer=setTimeout(()=>{
+toast.classList.remove("show");
+},2200);
 
 }
-
-},8000);
 
 
 /* =========================
-   INITIALIZE
+   STARTUP
 ========================= */
 
-renderHomeMatches();
-renderMatches();
-renderNews();
-renderTeams();
+document.addEventListener(
+"DOMContentLoaded",
+function(){
+
+showPage("home");
+
+}
+);
 
 </script>
 
